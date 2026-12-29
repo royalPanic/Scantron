@@ -82,4 +82,7 @@ interface ItemDao {
     @Transaction
     @Query("SELECT * FROM container_items ORDER BY updatedAt DESC")
     fun getAllItemsWithContainers(): Flow<List<ItemWithContainer>>
+
+    @Query("SELECT * FROM container_items ORDER BY updatedAt DESC")
+    suspend fun getAllItemsDirect(): List<ContainerItem>
 }

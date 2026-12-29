@@ -31,10 +31,8 @@ data class PendingScan(
     val containerId: String,
     val event: ScanEvent,
     val count: Int = 1,
-) {
-    /** Identity used to merge repeat scans: the code in its normalised form. */
-    val mergeKey: String get() = event.data.normalize()
-}
+    val mergeKey: String = event.data.normalize()
+)
 
 /**
  * Coordinates hardware scans with the container/item screens.
@@ -228,6 +226,7 @@ class ScanSessionViewModel(
                     containerId = containerId,
                     event = event,
                     count = 1,
+                    mergeKey = key
                 )
             }
         }

@@ -19,9 +19,7 @@ interface ContainerDao {
     @Query("SELECT * FROM containers WHERE id = :containerId")
     suspend fun getContainerById(containerId: String): Container?
 
-    @Query("SELECT * FROM containers WHERE id LIKE '%' || :query || '%' OR name LIKE '%' || :query || '%' OR location LIKE '%' || :query || '%' ORDER BY id ASC")
-    fun searchContainers(query: String): Flow<List<Container>>
-
+    
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertContainer(container: Container)
 

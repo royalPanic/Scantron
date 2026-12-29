@@ -17,7 +17,7 @@ object ScanBus {
 
     private val _events = MutableSharedFlow<ScanEvent>(
         replay = 0,
-        extraBufferCapacity = 16,
+        extraBufferCapacity = 64,
         onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
